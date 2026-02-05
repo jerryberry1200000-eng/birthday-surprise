@@ -1,0 +1,167 @@
+$_SERVER['REQUEST_METHOD'] ka use
+
+Ye check karta hai ke form ya request kis method se aayi hai.
+
+POST → generally form submit hone ke liye use hota hai.
+
+GET → URL me data pass karne ke liye (query string).
+
+Example:
+
+Jab admin form submit karega → request method POST hogi.
+
+Isliye tumhara code ye part handle karta hai ke sirf POST request pe movie add/edit/delete kare.
+
+isset($_POST['action'])
+if (isset($_POST['action'])) {
+    $action = $_POST['action'];
+}
+
+
+$_POST ek superglobal array hai jo form data ko capture karta hai.
+
+action form me hidden field ke through pass hota hai:
+
+<input type="hidden" name="action" value="add">
+
+
+isset() check karta hai ke ye variable exist karta hai ya nahi.
+
+Agar exist karta hai → hum action variable le lete hain (add, edit, delete).
+
+$action variable
+$action = $_POST['action'];
+
+
+Ab $action me value store ho gayi hai:
+
+"add" → new movie insert karna
+
+"edit" → movie update karna
+
+"delete" → movie delete karna
+
+Fir tumhare code me iske basis pe conditional blocks execute hote hain:
+
+if ($action === 'add') { ... }
+elseif ($action === 'edit') { ... }
+elseif ($action === 'delete') { ... }
+
+✅ Flow Samjho:
+
+Admin ne form submit kiya.
+
+Server pe request aayi → $_SERVER['REQUEST_METHOD'] === 'POST'
+
+Form me hidden field ke through action pass hua → $_POST['action']
+
+PHP check karta hai kaunsa action hai → add, edit, ya delete
+
+Uske corresponding query execute hoti hai (INSERT, UPDATE, DELETE)
+
+
+
+
+
+
+
+
+
+
+movies.php 
+[Admin fills movie form on movies.php] 
+          |
+          v
+  [Clicks "Save" button]
+          |
+          v
+  [Browser sends HTTP POST request]
+          |
+          v
+   $_SERVER['REQUEST_METHOD'] === 'POST'   <---- checks if request is POST
+          |
+          v
+   $_POST['action'] exists?                 <---- checks which action (add/edit/delete)
+          |
+          v
+  +-------------------------------+
+  | $action === 'add'              |
+  |  -> INSERT query executed      |
+  |  -> Movie added in database    |
+  +-------------------------------+
+          |
+          v
+  +-------------------------------+
+  | $action === 'edit'             |
+  |  -> UPDATE query executed      |
+  |  -> Movie details updated      |
+  +-------------------------------+
+          |
+          v
+  +-------------------------------+
+  | $action === 'delete'           |
+  |  -> DELETE query executed      |
+  |  -> Movie removed from database|
+  +-------------------------------+
+          |
+          v
+  [Feedback message shown to admin]
+  ("Movie added/updated/deleted successfully!")
+Step-by-step Summary (in words)
+Admin form fill karta hai aur Save button click karta hai.
+
+Browser POST request bhejta hai server pe.
+
+PHP check karta hai:
+
+php
+Copy code
+if ($_SERVER['REQUEST_METHOD'] === 'POST')
+→ Sirf POST requests ko handle karta hai.
+
+Form ka hidden field action read hota hai:
+
+php
+Copy code
+$action = $_POST['action'];
+→ add, edit, ya delete identify karta hai.
+
+Conditional blocks execute hote hain:
+
+Add → INSERT query
+
+Edit → UPDATE query
+
+Delete → DELETE query
+
+Operation complete hone ke baad success/error message show hota hai admin ko.
+
+if (condition) {
+    // code agar condition true ho
+} elseif (another_condition) {
+    // code agar pehli condition false aur ye true ho
+} else {
+    // code agar sab conditions false ho
+}
+Movies.php me Example
+php
+Copy code
+if ($action === 'add') {
+    // Add movie
+} elseif ($action === 'edit') {
+    // Edit movie
+} else {
+    // Delete movie
+}
+
+
+for each
+foreach PHP me ek loop hai jo arrays ke elements ke liye use hota hai.
+
+<?php endforeach; ?>
+Jab sab movies table me render ho jati hain, loop finish hota hai.
+
+
+
+
+
